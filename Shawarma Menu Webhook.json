@@ -1,0 +1,211 @@
+{
+  "name": "Shawarma Menu Webhook",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "shawarma-menu",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "15565373-9272-486a-9eed-15a46a46d772",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        2064,
+        2096
+      ],
+      "webhookId": "shawarma-menu-webhook-001"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1G6QvBzoABIrZz0v43qZ-W2-WDRoxODSsxgPo2uHpCok",
+          "mode": "list",
+          "cachedResultName": "سجل طلبات شاورما الحريف المصري",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1G6QvBzoABIrZz0v43qZ-W2-WDRoxODSsxgPo2uHpCok/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Menu",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "4b9f3992-af4c-459c-b8d6-835316c01a64",
+      "name": "Get Menu Items",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2272,
+        1984
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "HyWZKYSXoSiZDiMy",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1G6QvBzoABIrZz0v43qZ-W2-WDRoxODSsxgPo2uHpCok",
+          "mode": "list",
+          "cachedResultName": "سجل طلبات شاورما الحريف المصري",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1G6QvBzoABIrZz0v43qZ-W2-WDRoxODSsxgPo2uHpCok/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Offers",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "5253c1ef-0e0d-4a2f-aaf9-c9ea7b716fd0",
+      "name": "Get Offers",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2272,
+        2192
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "HyWZKYSXoSiZDiMy",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const menuItems = $('Get Menu Items').all().map(i => ({\n  id:    i.json.id,\n  name:  i.json.name,\n  desc:  i.json.desc,\n  cat:   i.json.cat,\n  price: Number(i.json.price)\n}));\n\nconst offers = $('Get Offers').all().map(i => ({\n  id:    i.json.id,\n  name:  i.json.name,\n  desc:  i.json.desc,\n  price: Number(i.json.price)\n}));\n\nreturn [{ json: { menu: menuItems, offers: offers } }];"
+      },
+      "id": "14250b94-df77-4d51-8093-60e584b14048",
+      "name": "Build Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2592,
+        2096
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              },
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "87dd2ea3-7450-4ce1-b997-8ce1cacce7c6",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2816,
+        2096
+      ]
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2464,
+        2096
+      ],
+      "id": "d23a4c6c-6230-472a-bfbe-59db25435d6b",
+      "name": "Merge"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get Menu Items",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Offers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Menu Items": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Response": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Offers": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Build Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6ed78f05-0a4a-42fe-ad03-f2f91c6407d3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2c5003d500522bd507d9744ec63668a7a47b218511233fe61134fff76d9ff3a2"
+  },
+  "nodeGroups": [],
+  "id": "RbhPMqSBZBYWoZx0",
+  "tags": []
+}
