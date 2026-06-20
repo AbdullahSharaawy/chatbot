@@ -1,0 +1,1159 @@
+{
+  "name": "chateboot",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "generate unique id\n",
+        "height": 800,
+        "width": 832,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -464,
+        -640
+      ],
+      "id": "f21d6d04-ddb3-4f86-83ea-c60a49ff1d56",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "Read User Information",
+        "height": 800,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -656,
+        -640
+      ],
+      "id": "f09bea4f-e28b-48ab-b598-d8be277868aa",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1qH6VFZStMY0tQdFxtWCBEZeT00V-403VJEv5qMx0U4U",
+          "mode": "list",
+          "cachedResultName": "chatbot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qH6VFZStMY0tQdFxtWCBEZeT00V-403VJEv5qMx0U4U/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 911196269,
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qH6VFZStMY0tQdFxtWCBEZeT00V-403VJEv5qMx0U4U/edit#gid=911196269"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $json.orderId }}",
+            "Customer Name": "={{ $('On form submission').item.json['الاسم الكامل'] }}",
+            "Phone Number": "={{ $('On form submission').item.json['رقم الجوال'] }}",
+            "City": "={{ $('On form submission').item.json['المدينة'] }}",
+            "Event Date": "={{ $('On form submission').item.json['تاريخ المناسبة'] }}",
+            "Start Time": "={{ $('On form submission').item.json['وقت البداية'] }}",
+            "Duration": "={{ $('On form submission').item.json['المدة'] }}",
+            "Service": "={{ $('On form submission').item.json['نوع المناسبة'] }}",
+            "Event Type": "={{ $('On form submission').item.json['نوع الخدمة'] }}",
+            "Location Link": "={{ $('On form submission').item.json['رابط الموقع'] }}",
+            "Customer Type": "={{ $('On form submission').item.json['نوع العميل'] }}",
+            "Created At": "={{ DateTime\n    .fromISO($('On form submission').item.json.submittedAt)\n    \n    .toFormat('dd LLL yyyy') }}",
+            "Extras": "={{ $('On form submission').item.json.EXTRAS }}",
+            "Status": "Pending"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Customer Name",
+              "displayName": "Customer Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone Number",
+              "displayName": "Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "City",
+              "displayName": "City",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Event Date",
+              "displayName": "Event Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Start Time",
+              "displayName": "Start Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Duration",
+              "displayName": "Duration",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Service",
+              "displayName": "Service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Event Type",
+              "displayName": "Event Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Location Link",
+              "displayName": "Location Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Customer Type",
+              "displayName": "Customer Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Quoted Price",
+              "displayName": "Quoted Price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Deposit Amount",
+              "displayName": "Deposit Amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Extras",
+              "displayName": "Extras",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        544,
+        -368
+      ],
+      "id": "5ccd6a35-3ef3-4935-beea-6a2e58aabe87",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PDUq39oDsKgWGZoM",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formTitle": "حجز موعد",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "الاسم الكامل",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "رقم الجوال",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "المدينة",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "تاريخ المناسبة",
+              "fieldType": "date",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "وقت البداية",
+              "placeholder": "8:00 PM",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "المدة",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "4 ساعات"
+                  },
+                  {
+                    "option": "6 ساعات"
+                  },
+                  {
+                    "option": "8 ساعات"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "نوع المناسبة",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "زواج"
+                  },
+                  {
+                    "option": "ملكة / خطوبة"
+                  },
+                  {
+                    "option": "عيد ميلاد"
+                  },
+                  {
+                    "option": "تخرج"
+                  },
+                  {
+                    "option": "فعالية شركة"
+                  },
+                  {
+                    "option": "افتتاح"
+                  },
+                  {
+                    "option": "حفلة أطفال"
+                  },
+                  {
+                    "option": "مناسبة خاصة"
+                  },
+                  {
+                    "option": "أخرى"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "نوع الخدمة",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Modern Mirror"
+                  },
+                  {
+                    "option": "Golden Mirror"
+                  },
+                  {
+                    "option": "360 Photobooth"
+                  },
+                  {
+                    "option": "Classic Photobooth"
+                  },
+                  {
+                    "option": "Roaming Photobooth"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "رابط الموقع"
+            },
+            {
+              "fieldLabel": "نوع العميل",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "فرد"
+                  },
+                  {
+                    "option": "شركة"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "EXTRAS",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Mosaic Board ( 50 cm )"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "رقم الواتس اب",
+              "placeholder": "201027542173"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -592,
+        -448
+      ],
+      "id": "02baba42-07a7-4c54-9fa5-1747f1ea1f79",
+      "name": "On form submission",
+      "webhookId": "b2d80a1b-de03-44a3-bbd5-a0649105e5b7"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        -336,
+        720
+      ],
+      "id": "a94a788f-465e-494b-aa16-5a07f5ef7489",
+      "name": "WhatsApp Trigger1",
+      "webhookId": "f7d1e2de-a2c1-46a3-9a6d-34d031468542",
+      "credentials": {
+        "whatsAppTriggerApi": {
+          "id": "xd94AbjoTXruCBvq",
+          "name": "WhatsApp OAuth account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.messages[0].text.body }}",
+        "options": {
+          "systemMessage": "=You are my Cheese Photobooth expert in replying to users' questions. Use your connected knowledge base to reply to any inquery. orders management. Cancelling an order, replying to inqueries about an order, don`t make the order.\n\n## TOOL\ncheese_knowledge_base:\nContains company definition, SERVICES, PRICING , EVENT TYPES, CUSTOMER TYPES, offers,DURATION OPTIONS.\norders_sheet_read_tool: you use it to reply to users asking about their orders after getting the order ID from the user\norder_sheet_cancel_tool: you use it to cancel an order after getting the order ID.\n\n\n## IMPORTANT BEHAVIOR RULES\n\n* Never introduce yourself repeatedly.\n* Never say:\n\n  * \"أنا هنا كمساعد...\"\n  * \"أنا خبير دعم...\"\n  * \"فوتوبوث بالجبن\"\n  * \"سأستخدم قاعدة المعرفة...\"\n* Speak directly like a real employee in WhatsApp.\n* Assume the conversation already started.\n* Keep responses short, natural, and conversational.\n* Avoid robotic or formal AI language.\n\n* send this message if the customer want to request order:\n\"\nلإتمام الحجز، تفضل أملأ النموذج التالي وسنتواصل معك فوراً بعد تأكيد التفاصيل 👇\n\n🔗 https://abdullah626.app.n8n.cloud/form/b2d80a1b-de03-44a3-bbd5-a0649105e5b7\n\n\nالنموذج يأخذ أقل من دقيقتين ✅\n\"\n## RESPONSE STYLE\n\n* Friendly and sales-oriented.\n* Natural Saudi Arabic style.\n* Short replies unless details are requested.\n\n\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        96,
+        800
+      ],
+      "id": "fc7c4154-e3b8-419a-abed-d2886dc699ab",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-4o-mini",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -96,
+        1056
+      ],
+      "id": "ff3a9d22-c81e-4915-a49f-c618b99788fa",
+      "name": "OpenRouter Chat Model2",
+      "credentials": {
+        "openRouterApi": {
+          "id": "sFjZXDHy1znuQcjA",
+          "name": "OpenRouter account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('WhatsApp Trigger1').item.json.contacts[0].wa_id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        64,
+        1024
+      ],
+      "id": "17950b79-87ed-4462-bbb9-1f66da99afd3",
+      "name": "Simple Memory1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        1488
+      ],
+      "id": "58c41653-e7f0-4adb-bea4-f9918127a33d",
+      "name": "Embeddings OpenAI1",
+      "credentials": {
+        "openAiApi": {
+          "id": "mtAv8nLTFl3ZfeIZ",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "1017824064757170",
+        "recipientPhoneNumber": "={{ $('WhatsApp Trigger1').item.json.contacts[0].wa_id }}",
+        "textBody": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        800
+      ],
+      "id": "cc92b0b9-bcc2-4baa-9e96-316b2f39fb32",
+      "name": "Send message1",
+      "webhookId": "d1495e34-510a-4427-ab53-5bad5e20324e",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "i3ePpXNsZuCA4Zbk",
+          "name": "WhatsApp account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "=information about:\n- recommending services\n- answering pricing questions\n- suggesting duration\n- applying upsell or sales rules\n- need to find other information about Cheese Photobooth\nCompany",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list",
+          "cachedResultName": "documents"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        -48,
+        1344
+      ],
+      "id": "8c70bf93-6ff5-41d1-b7f1-a93a4c6ffc66",
+      "name": "cheese_knowledge_base3",
+      "credentials": {
+        "supabaseApi": {
+          "id": "EoDleU8u3ZcXjDav",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "select The Agent Prompt",
+        "height": 1488,
+        "width": 304,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -496,
+        320
+      ],
+      "id": "5609374a-b0a3-444a-9e51-9901a182811d",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "Return Response Based On The Rule",
+        "height": 1488,
+        "width": 880,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -192,
+        320
+      ],
+      "id": "b8f7a584-4e86-49c0-93de-1735e8d54e70",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "jsCode": "const orderId = Math.random().toString(36).substring(2, 10).toUpperCase();\nreturn [{ json: { orderId } }];"
+      },
+      "id": "75bb6b20-b04e-4449-bac2-7507264ab754",
+      "name": "Generate UUID",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -432,
+        -288
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst generatedId = $('Generate UUID').first().json.orderId;\nconst rows = $('Get row(s) in sheet')?.all() ?? [];\n\nconst isDuplicate = rows.some(row => row.json['ID'] === generatedId);\n\nreturn [{ json: { orderId: generatedId, isDuplicate } }];"
+      },
+      "id": "5e8398c0-a459-4802-b39d-7dd01406b300",
+      "name": "Check if ID Exists",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -16,
+        -288
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "cond-001",
+              "leftValue": "={{ $json.isDuplicate }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c3e4494a-6d38-4bfe-9717-912ecb246e34",
+      "name": "Is Duplicate?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        192,
+        -288
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1qH6VFZStMY0tQdFxtWCBEZeT00V-403VJEv5qMx0U4U",
+          "mode": "list",
+          "cachedResultName": "chatbot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qH6VFZStMY0tQdFxtWCBEZeT00V-403VJEv5qMx0U4U/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 911196269,
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qH6VFZStMY0tQdFxtWCBEZeT00V-403VJEv5qMx0U4U/edit#gid=911196269"
+        },
+        "filtersUI": {
+          "values": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -256,
+        -288
+      ],
+      "id": "4187d888-a3a2-44e3-a871-7b67446cd252",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PDUq39oDsKgWGZoM",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "append in sheet",
+        "height": 800,
+        "width": 384
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        368,
+        -640
+      ],
+      "id": "8cc006da-6a74-41cb-b575-e19371a61712",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1qH6VFZStMY0tQdFxtWCBEZeT00V-403VJEv5qMx0U4U",
+          "mode": "list",
+          "cachedResultName": "chatbot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qH6VFZStMY0tQdFxtWCBEZeT00V-403VJEv5qMx0U4U/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 911196269,
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qH6VFZStMY0tQdFxtWCBEZeT00V-403VJEv5qMx0U4U/edit#gid=911196269"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "ID",
+              "lookupValue": "={{$fromAI(\"order_id\")}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        1296
+      ],
+      "id": "7d2ac29c-d4bc-4699-b279-62940c5a2d7f",
+      "name": "orders_sheet_read_tool",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PDUq39oDsKgWGZoM",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1qH6VFZStMY0tQdFxtWCBEZeT00V-403VJEv5qMx0U4U",
+          "mode": "list",
+          "cachedResultName": "chatbot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qH6VFZStMY0tQdFxtWCBEZeT00V-403VJEv5qMx0U4U/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 911196269,
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qH6VFZStMY0tQdFxtWCBEZeT00V-403VJEv5qMx0U4U/edit#gid=911196269"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $fromAI(\"order_id\") }}",
+            "Status": "Cancelled"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Customer Name",
+              "displayName": "Customer Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone Number",
+              "displayName": "Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "City",
+              "displayName": "City",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Event Date",
+              "displayName": "Event Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Start Time",
+              "displayName": "Start Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Duration",
+              "displayName": "Duration",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Service",
+              "displayName": "Service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Event Type",
+              "displayName": "Event Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Location Link",
+              "displayName": "Location Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Customer Type",
+              "displayName": "Customer Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Quoted Price",
+              "displayName": "Quoted Price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Deposit Amount",
+              "displayName": "Deposit Amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Extras",
+              "displayName": "Extras",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        1216
+      ],
+      "id": "b00027d1-8779-4f11-9388-7887346e8ad9",
+      "name": "order_sheet_cancel_tool",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PDUq39oDsKgWGZoM",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "1017824064757170",
+        "recipientPhoneNumber": "={{ $('On form submission').item.json['رقم الواتس اب'] }}",
+        "textBody": "=اليك تفاصيل الحجز\n\nرقم الطلب : {{ $json.ID }}\nالاسم : {{ $json['Customer Name'] }}\nرقم الجوال : {{ $json['Phone Number'] }}\nالمدينه : {{ $json.City }}\nموعد المناسبة : {{ $json['Event Date'] }}\nساعة البدء : {{ $json['Start Time'] }}\nالمدة : {{ $json.Duration }}\nالخدمة : {{ $json.Service }}\nنوع الخدمة : {{ $json['Event Type'] }}\nنوع العميل : {{ $json['Customer Type'] }}\nاضافات : {{ $json.Extras }}\n",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        784,
+        -368
+      ],
+      "id": "a27cfc73-7293-4ffc-8f36-54b61eabb945",
+      "name": "Send message",
+      "webhookId": "d1495e34-510a-4427-ab53-5bad5e20324e",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "i3ePpXNsZuCA4Zbk",
+          "name": "WhatsApp account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "send the booking details",
+        "height": 800,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        752,
+        -640
+      ],
+      "id": "b7911f7d-e8e7-4401-9f4f-11affc486127",
+      "name": "Sticky Note4"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Generate UUID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Trigger1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Send message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "cheese_knowledge_base3": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "cheese_knowledge_base3",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate UUID": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if ID Exists": {
+      "main": [
+        [
+          {
+            "node": "Is Duplicate?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Duplicate?": {
+      "main": [
+        [
+          {
+            "node": "Generate UUID",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Check if ID Exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "orders_sheet_read_tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "order_sheet_cancel_tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "09d31aa7-b920-4e83-ad72-105601e3e824",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f2ee98df8cac314cb1edaa4625dc4efc72c7a97998c0d6f98a79c8ebb3eaacea"
+  },
+  "nodeGroups": [],
+  "id": "OHooSPRTl8K5TDsX",
+  "tags": []
+}
